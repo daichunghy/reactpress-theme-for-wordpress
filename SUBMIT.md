@@ -25,7 +25,7 @@ Both checks must pass before merging.
 bash pack.sh
 ```
 
-4. `pack.sh` confirms `dist/reactpress-blog.zip` has `reactpress-blog/` as its root and contains `style.css`, `theme.json`, `templates/index.html`, `readme.txt`, `screenshot.png`, and `inc/`. It also requires a non-empty, locale-named `.mo` for every bundled `.po` and checks the archive contains those files, including `languages/vi.mo` and `languages/zh_CN.mo`. Recompile catalogs before packaging changes to their matching `.po` files. The build fails if CI/docs/dev files leak into the archive.
+4. `pack.sh` checks that the minimum WordPress version in both headers matches the schema in `theme.json` and supports version 3 (WordPress 6.6 or later). It confirms `dist/reactpress-blog.zip` has `reactpress-blog/` as its root and contains `style.css`, `theme.json`, `templates/index.html`, `readme.txt`, `screenshot.png`, and `inc/`. It also requires a non-empty, locale-named `.mo` for every bundled `.po` and checks the archive contains those files, including `languages/vi.mo` and `languages/zh_CN.mo`. Recompile catalogs before packaging changes to their matching `.po` files. The build fails if CI/docs/dev files leak into the archive.
 
 ## Upload
 
