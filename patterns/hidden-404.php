@@ -19,7 +19,7 @@
 	<p class="rp-404__text has-foreground-muted-color has-text-color"><?php esc_html_e( 'The page you are looking for does not exist or has been moved.', 'reactpress-blog' ); ?></p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:search {"label":"Search","showLabel":false,"width":100,"widthUnit":"%","buttonText":"Search","buttonPosition":"button-inside","buttonUseIcon":true,"className":"rp-search-form"} /-->
+	<!-- wp:pattern {"slug":"reactpress-blog/hidden-search"} /-->
 
 	<!-- wp:paragraph {"className":"rp-404__home","style":{"spacing":{"margin":{"top":"1.25rem"}}}} -->
 	<p class="rp-404__home" style="margin-top:1.25rem"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Back to home', 'reactpress-blog' ); ?></a></p>

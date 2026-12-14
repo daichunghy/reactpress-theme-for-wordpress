@@ -212,7 +212,7 @@ msgstr "Nguồn cấp RSS"
 
 #: inc/enqueue.php:86
 #: inc/render.php:29
-#: inc/render.php:104
+#: inc/render.php:104 patterns/hidden-search.php:11
 msgid "Search"
 msgstr "Tìm kiếm"
 
