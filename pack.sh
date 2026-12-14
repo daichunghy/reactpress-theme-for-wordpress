@@ -13,6 +13,24 @@ if [[ ! -f "$REPO_ROOT/style.css" || ! -f "$REPO_ROOT/theme.json" ]]; then
 	exit 1
 fi
 
+# Theme JSON v3 requires WordPress 6.6+. Keep both headers and the schema in sync.
+minimum_wp() {
+	sed -En 's/^Requires at least:[[:space:]]*([0-9]+\.[0-9]+)[[:space:]]*$/\1/p' "$1"
+}
+MIN_WP="$(minimum_wp "$REPO_ROOT/style.css")"
+if [[ -z "$MIN_WP" || "$MIN_WP" != "$(minimum_wp "$REPO_ROOT/readme.txt")" ]]; then
+	echo "ERROR: style.css and readme.txt must declare the same Requires at least version" >&2
+	exit 1
+fi
+if ! jq -se --arg wp "$MIN_WP" '
+	length == 1 and .[0].version == 3 and
+	($wp | split(".") | map(tonumber)) >= [6, 6] and
+	.[0]["$schema"] == "https://schemas.wp.org/wp/\($wp)/theme.json"
+' "$REPO_ROOT/theme.json" >/dev/null; then
+	echo "ERROR: expected theme.json v3 with the WordPress $MIN_WP schema (requires 6.6 or later)" >&2
+	exit 1
+fi
+
 # WordPress loads theme-bundled catalogs by locale, without the theme slug.
 BUNDLED_CATALOGS=(vi zh_CN)
 for PO in "$REPO_ROOT"/languages/*.po; do

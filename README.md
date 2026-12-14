@@ -21,7 +21,7 @@
 
 <img src="https://img.shields.io/badge/License-GPLv2-22c55e?style=flat-square" alt="GPLv2 License" />
 <img src="https://img.shields.io/wordpress/theme/v/reactpress-blog?style=flat-square&logo=wordpress&label=wordpress.org" alt="WordPress.org version" />
-<img src="https://img.shields.io/badge/WordPress-6.4%2B-21759b?style=flat-square&logo=wordpress" alt="WordPress 6.4+" />
+<img src="https://img.shields.io/badge/WordPress-6.7%2B-21759b?style=flat-square&logo=wordpress" alt="WordPress 6.7+" />
 <img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?style=flat-square&logo=php" alt="PHP 7.4+" />
 
 </div>
@@ -35,7 +35,7 @@ A clean two-column Full Site Editing (FSE) theme aligned with the [ReactPress Th
 | Theme name | ReactPress Blog |
 | Package / text domain | `reactpress-blog` |
 | Version | 1.3.14 |
-| Requires at least | WordPress 6.4 |
+| Requires at least | WordPress 6.7 |
 | Requires PHP | 7.4 |
 | Tested up to | 7.1 |
 | License | GPLv2 or later |
@@ -104,6 +104,7 @@ After changing your settings, check the preview and select **Publish** to apply 
 
 ## Package an update
 
+Requires Bash, jq, rsync, zip and unzip.
 
 ```bash
 bash pack.sh
