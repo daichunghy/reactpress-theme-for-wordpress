@@ -39,6 +39,19 @@
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
   }
 
+  function updateThemeToggle(button) {
+    var isDark = document.documentElement.classList.contains('rp-dark')
+    var i18n = (window.reactpressBlog || {}).i18n || {}
+
+    button.setAttribute('aria-pressed', isDark ? 'true' : 'false')
+    button.setAttribute(
+      'aria-label',
+      isDark
+        ? i18n.themeLight || 'Switch to light theme'
+        : i18n.themeDark || 'Switch to dark theme'
+    )
+  }
+
   function initThemeToggle() {
     var stored = getStoredTheme()
     if (stored === 'dark' || stored === 'light') {
@@ -48,10 +61,12 @@
     }
 
     document.querySelectorAll('[data-rp-theme-toggle]').forEach(function (button) {
+      updateThemeToggle(button)
       button.addEventListener('click', function () {
         var next = document.documentElement.classList.contains('rp-dark') ? 'light' : 'dark'
         applyTheme(next)
         setStoredTheme(next)
+        updateThemeToggle(button)
       })
     })
   }
