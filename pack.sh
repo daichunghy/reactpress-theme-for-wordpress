@@ -64,6 +64,7 @@ rsync -a \
 	--exclude '.wp-env.json' \
 	--exclude '.wp-env/' \
 	--exclude 'node_modules/' \
+	--exclude 'test/' \
 	--exclude 'pack.sh' \
 	--exclude 'README.md' \
 	--exclude 'SUBMIT.md' \
