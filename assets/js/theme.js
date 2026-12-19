@@ -194,11 +194,11 @@
       }
     }
 
-    function open() {
+    function open(opener) {
       if (isOpen()) {
         return
       }
-      lastFocus = document.activeElement
+      lastFocus = opener
       closeMobileMenu()
       modal.hidden = false
       // Force reflow so the open transition runs.
@@ -224,8 +224,16 @@
           modal.hidden = true
         }
       }, 200)
-      if (lastFocus && typeof lastFocus.focus === 'function') {
+      if (lastFocus) {
         lastFocus.focus()
+        // On mobile the opener lives in the drawer, which search closed.
+        // If it is hidden, return to the control that can open it again.
+        if (document.activeElement !== lastFocus) {
+          var menuToggle = document.querySelector('[data-rp-menu-toggle]')
+          if (menuToggle) {
+            menuToggle.focus()
+          }
+        }
       }
       lastFocus = null
     }
@@ -263,7 +271,7 @@
     openers.forEach(function (button) {
       button.addEventListener('click', function (event) {
         event.preventDefault()
-        open()
+        open(button)
       })
     })
 
