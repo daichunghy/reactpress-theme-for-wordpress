@@ -323,7 +323,9 @@
     var progress = root.querySelector('[data-rp-carousel-progress]')
     var active = 0
     var timer = null
-    var paused = false
+    var hovered = root.matches(':hover')
+    var focused = root.contains(document.activeElement)
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     var autoplayMs = 5000
 
     function restartProgress() {
@@ -367,8 +369,15 @@
 
     function startTimer() {
       clearTimer()
-      if (paused || slides.length <= 1) {
+      var paused = hovered || focused || reducedMotion.matches
+      var wasPaused = root.classList.contains('is-paused')
+      root.classList.toggle('is-paused', paused)
+      if (paused) {
         return
+      }
+      // The resumed interval starts over, so reset its progress indicator too.
+      if (wasPaused) {
+        restartProgress()
       }
       timer = window.setInterval(function () {
         setActive(active + 1)
@@ -398,27 +407,26 @@
     })
 
     root.addEventListener('mouseenter', function () {
-      paused = true
-      root.classList.add('is-paused')
-      clearTimer()
+      hovered = true
+      startTimer()
     })
     root.addEventListener('mouseleave', function () {
-      paused = false
-      root.classList.remove('is-paused')
+      hovered = false
       startTimer()
     })
     root.addEventListener('focusin', function () {
-      paused = true
-      root.classList.add('is-paused')
-      clearTimer()
+      focused = true
+      startTimer()
     })
     root.addEventListener('focusout', function (event) {
       if (!root.contains(event.relatedTarget)) {
-        paused = false
-        root.classList.remove('is-paused')
+        focused = false
         startTimer()
       }
     })
+    if (reducedMotion.addEventListener) {
+      reducedMotion.addEventListener('change', startTimer)
+    }
 
     setActive(0)
     startTimer()

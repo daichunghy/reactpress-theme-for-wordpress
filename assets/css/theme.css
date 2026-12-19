@@ -891,6 +891,22 @@ body.dark .rp-theme-toggle__moon {
 	animation-play-state: paused;
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.rp-carousel__slide,
+	.rp-carousel__nav,
+	.rp-carousel-dot {
+		transition: none;
+	}
+
+	.rp-carousel__nav:hover {
+		transform: translateY(-50%);
+	}
+
+	.rp-carousel-progress-meteor {
+		animation: none;
+	}
+}
+
 @keyframes rp-carousel-meteor {
 	from {
 		transform: translateX(-100%);
